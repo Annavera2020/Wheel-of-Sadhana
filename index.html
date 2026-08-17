@@ -1,0 +1,179 @@
+<style>
+#swWrap{max-width:560px;margin:0 auto;text-align:center;color:#4a3b22}
+#swWrap h3{color:#C08A2D;margin-bottom:4px}
+.swSub{opacity:.75;margin:0 0 12px}
+img[src=""]{display:none}
+.swHero{width:100%;max-width:440px;display:block;margin:0 auto 6px;mix-blend-mode:multiply}
+#swWheelBox{position:relative;max-width:430px;margin:0 auto}
+#swPtr{position:absolute;top:-4px;left:50%;transform:translateX(-50%);font-size:28px;color:#C08A2D;text-shadow:0 2px 4px rgba(0,0,0,.25);z-index:3}
+#swRotor{position:relative;width:100%;aspect-ratio:1/1;transition:transform 4.2s cubic-bezier(.15,.85,.25,1)}
+#swRotorImg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.swLab{position:absolute;inset:0;pointer-events:none}
+.swLab span{position:absolute;top:26%;left:50%;transform:translateX(-50%);font-weight:700;font-size:13px;letter-spacing:.5px;color:#7a5a1f;background:rgba(253,250,243,.85);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.swFileNote{font-size:12px;color:#a33;margin-top:6px}
+#swSpin{margin:14px 0;border:0;border-radius:999px;padding:14px 34px;font-size:17px;font-weight:700;background:#8CC63E;color:#fff;cursor:pointer}
+#swSpin:disabled{background:#eee3cc;color:#8a7a55;cursor:default}
+#swStreak{margin:4px 0;font-size:15px}
+#swStreak b{color:#C08A2D}
+#swRes{display:none;background:#fff;border:2px solid #C08A2D;border-radius:16px;padding:18px;margin:12px 0;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+#swResCat{display:inline-block;border-radius:999px;padding:4px 14px;font-size:13px;color:#fff;margin-bottom:8px}
+#swResText{font-size:17px}
+#swShare{margin-top:10px;border:0;border-radius:999px;padding:10px 22px;background:#C08A2D;color:#fff;cursor:pointer}
+.swNote{font-size:13px;opacity:.65}
+#swMile{position:fixed;inset:0;background:rgba(25,18,6,.55);display:none;align-items:center;justify-content:center;z-index:99991}
+#swMile.open{display:flex}
+#swMileCard{background:#fdfaf3;color:#4a3b22;border-radius:20px;padding:26px;max-width:420px;width:92%;text-align:center}
+#swMileCard h3{color:#C08A2D;margin:6px 0}
+#swMileImg{width:170px;margin:0 auto 6px;display:block;mix-blend-mode:multiply}
+#swMileCard a{display:inline-block;margin:8px 0;border-radius:999px;padding:10px 22px;background:#8CC63E;color:#fff;text-decoration:none;font-weight:700}
+#swMileCard button{border:0;border-radius:999px;padding:10px 22px;background:#eee3cc;cursor:pointer;margin:4px}
+</style>
+
+<div id="swWrap">
+  <img class="swHero" src="hero.png" alt="">
+  <h3>Колесо садханы 🎡</h3>
+  <p class="swSub">Крутани — колесо выдаст практику дня. Сделал — поделись в чате.</p>
+  <div id="swWheelBox">
+    <div id="swPtr">▼</div>
+    <div id="swRotor">
+      <img id="swRotorImg" src="wheel.png" alt="">
+    </div>
+  </div>
+  <button id="swSpin">Крутить колесо</button>
+  <div id="swStreak"></div>
+  <div id="swRes"><span id="swResCat"></span><div id="swResText"></div><button id="swShare">📋 Скопировать для чата</button></div>
+  <p class="swNote">Одна практика в день — и через месяц ты другой преподаватель.</p>
+</div>
+
+<div id="swMile"><div id="swMileCard">
+  <div style="font-size:50px">🎉</div>
+  <img id="swMileImg" src="mile.png" alt="">
+  <h3 id="swMT"></h3><p id="swMR"></p>
+  <a id="swMU" href="#" style="display:none">Открыть награду →</a><br>
+  <button id="swMX">Продолжаю практику</button>
+</div></div>
+
+<script>
+(function(){
+function ready(fn){if(document.readyState!=='loading')fn();else document.addEventListener('DOMContentLoaded',fn)}
+ready(function(){
+
+var CATS=[
+ {n:'АСАНА',items:['Врикшасана (дерево) по минуте на каждую сторону — баланс успокаивает ум.','10 кругов Сурья Намаскар A в медленном темпе, дыхание ведёт.','Анджанеясана (низкий выпад): по 5 дыханий на каждую сторону.','Тадасана с закрытыми глазами 2 минуты — поймай оси.','Сету Бандхасана: 3 подхода по 5 дыханий, мягкий прогиб.','Дельфин (Ардха Пинча): 3 подхода по 5 дыханий.']},
+ {n:'ДЫХАНИЕ',items:['Нади Шодхана 5 минут — уравновесить день.','Уджайи на 10 дыханиях в каждой асане своей практики.','Бхрамари ×7 в конце дня — снять шум головы.','Когерентное дыхание 5/5 — 10 минут.','Капалабхати 3 круга по 20 выдохов — утренняя бодрость.','Удлиненный выдох: вдох 4, выдох 8, три минуты.']},
+ {n:'МЕДИТАЦИЯ',items:['10 минут тишины утром: просто наблюдай дыхание.','Метта: пожелания себе, близкому и «сложному» человеку.','Сканирование тела перед сном, 15 минут.','Тратака: 3 минуты на пламя свечи.','Медитация ходьбы: 20 минут молча и медленно.','5 минут с установкой «я — наблюдатель».']},
+ {n:'ВОПРОС',items:['Почему я хочу преподавать йогу? Ответь тремя предложениями.','Чего тело просит сегодня: усилия или мягкости?','Какую асану я избегаю и о чём это мне говорит?','Если бы моя практика была подарком — что внутри?','Что одно я могу сделать сегодня для своей энергии?','Кому из близких я могу помочь йогой на этой неделе?']},
+ {n:'ВЫЗОВ',items:['Проведи 15-минутное занятие для друга или семьи.','Сними минутное видео: объясни асану простыми словами.','Составь мини-последовательность из 5 шагов для новичка.','Опубликуй сторис о своей практике с одним инсайтом.','Напиши 3 подсказки для Триконасаны, как будто ведёшь класс.','Сделай микро-комплимент практике кого-то в чате.']},
+ {n:'ЗНАНИЯ',items:['Выучи санскритские названия 3 асан, которые знаешь.','Посмотри видео преподавателя, которым восхищаешься, — выпиши 3 подсказки.','Разбери Вирабхадрасану II: какие суставы и как работают.','В чём разница между растяжением и укреплением в асане? Запиши.','Повтори один блок методички школы по выбору.','Составь список из 5 асан: какие компенсируют прогибы?']}
+];
+var MILES={
+ 7:{t:'7 дней практики — неделя садханы!',r:'Награда: бонус «Утренняя последовательность на 15 минут»',url:''},
+ 14:{t:'14 дней! Две недели практики — это уже привычка',r:'Награда: чек-лист «Домашняя практика без коврика»',url:''},
+ 30:{t:'30 дней практики. Ты — практикующий 🙏',r:'Награда: сертификат «30 дней садханы» и секретный урок',url:''}
+};
+var CATC={'АСАНА':'#C99A3F','ДЫХАНИЕ':'#9CCB5F','МЕДИТАЦИЯ':'#E3A8C4','ВОПРОС':'#B98A2E','ВЫЗОВ':'#CE8663','ЗНАНИЯ':'#7FB069'};
+
+var rotor=document.getElementById('swRotor'),n=CATS.length,seg=360/n;
+
+/* ===== если wheel.png не найден — запасное колесо + подпись ===== */
+function spareWheel(){
+  var NS='http://www.w3.org/2000/svg';
+  var s=document.createElementNS(NS,'svg');
+  s.setAttribute('viewBox','0 0 400 400');
+  s.style.cssText='position:absolute;inset:0;width:100%;height:100%';
+  var cols=['#C99A3F','#9CCB5F','#E3A8C4','#B98A2E','#CE8663','#7FB069'];
+  for(var i=0;i<6;i++){
+    var a0=i*60*Math.PI/180,a1=(i+1)*60*Math.PI/180;
+    var p=document.createElementNS(NS,'path');
+    p.setAttribute('d','M200 200 L'+(200+190*Math.sin(a0)).toFixed(1)+' '+(200-190*Math.cos(a0)).toFixed(1)+' A190 190 0 0 1 '+(200+190*Math.sin(a1)).toFixed(1)+' '+(200-190*Math.cos(a1)).toFixed(1)+' Z');
+    p.setAttribute('fill',cols[i]);s.appendChild(p);
+  }
+  var rim=document.createElementNS(NS,'circle');
+  rim.setAttribute('cx',200);rim.setAttribute('cy',200);rim.setAttribute('r',188);
+  rim.setAttribute('fill','none');rim.setAttribute('stroke','#fff');rim.setAttribute('stroke-width',5);
+  s.appendChild(rim);
+  return s;
+}
+var wimg=document.getElementById('swRotorImg');
+function wheelFallback(){
+  wimg.style.display='none';
+  rotor.insertBefore(spareWheel(),rotor.firstChild);
+  var note=document.createElement('div');note.className='swFileNote';
+  note.textContent='wheel.png не найден — показываю запасное колесо. Проверь имя файла и папку.';
+  document.getElementById('swWheelBox').appendChild(note);
+}
+if(wimg.complete&&wimg.naturalWidth===0)wheelFallback();
+else wimg.addEventListener('error',wheelFallback);
+
+/* ===== таблички категорий ===== */
+CATS.forEach(function(cat,i){
+  var mid=i*seg+seg/2;
+  var l=document.createElement('div');l.className='swLab';l.style.transform='rotate('+mid+'deg)';
+  var s=document.createElement('span');s.textContent=cat.n;
+  if(mid>90&&mid<270)s.style.transform='translateX(-50%) rotate(180deg)';
+  l.appendChild(s);rotor.appendChild(l);
+});
+
+/* ===== стрики и вехи ===== */
+var ST={streak:0,last:'',total:0};
+try{ST=JSON.parse(localStorage.getItem('swStreak'))||ST}catch(e){}
+function saveST(){try{localStorage.setItem('swStreak',JSON.stringify(ST))}catch(e){}}
+function renderStreak(){
+  var next=[7,14,30].filter(function(m){return ST.total<m})[0];
+  document.getElementById('swStreak').innerHTML='🔥 <b>'+ST.streak+'</b> подряд · всего <b>'+ST.total+'</b> дн.'+(next?' · до награды ещё '+(next-ST.total):' · все вехи взяты 🙏');
+}
+function logPractice(){
+  var today=new Date().toDateString();
+  if(ST.last===today)return null;
+  var yest=new Date(Date.now()-864e5).toDateString();
+  ST.streak=(ST.last===yest)?ST.streak+1:1;
+  ST.last=today;ST.total++;saveST();renderStreak();
+  var hit=null;[7,14,30].forEach(function(m){if(ST.total===m)hit=m});
+  return hit;
+}
+function openMile(m){
+  var d=MILES[m];if(!d)return;
+  document.getElementById('swMT').textContent=d.t;
+  document.getElementById('swMR').textContent=d.r;
+  var a=document.getElementById('swMU');
+  if(d.url){a.href=d.url;a.style.display='inline-block'}else a.style.display='none';
+  document.getElementById('swMile').classList.add('open');
+}
+document.getElementById('swMX').onclick=function(){document.getElementById('swMile').classList.remove('open')};
+renderStreak();
+
+/* ===== спин ===== */
+var btn=document.getElementById('swSpin'),res=document.getElementById('swRes'),
+    rCat=document.getElementById('swResCat'),rTxt=document.getElementById('swResText');
+var rot=0,spinning=false,last=null;
+function show(catIdx,item){
+  last={cat:catIdx,item:item};
+  rCat.textContent=CATS[catIdx].n;rCat.style.background=CATC[CATS[catIdx].n]||'#C08A2D';
+  rTxt.textContent=item;res.style.display='block';
+}
+btn.onclick=function(){
+  if(spinning)return;spinning=true;btn.disabled=true;btn.textContent='Колесо крутится...';
+  var t=Math.floor(Math.random()*n),jitter=Math.floor(Math.random()*36)-18;
+  var target=(360-(t*seg+seg/2)+jitter+360)%360;
+  rot+=360*5+((target-rot%360)+360)%360;
+  rotor.style.transform='rotate('+rot+'deg)';
+  setTimeout(function(){
+    var items=CATS[t].items,item=items[Math.floor(Math.random()*items.length)];
+    show(t,item);
+    try{localStorage.setItem('swLast',JSON.stringify({d:new Date().toDateString(),cat:t,item:item}))}catch(e){}
+    var hit=logPractice();
+    if(hit)openMile(hit);
+    spinning=false;btn.disabled=false;btn.textContent='Крутить ещё';
+  },4400);
+};
+document.getElementById('swShare').onclick=function(){
+  var txt='🎡 Колесо садханы: сегодня мне выпало «'+CATS[last.cat].n+'»: '+last.item+' Делаю — и вам советую! 🙏';
+  try{navigator.clipboard.writeText(txt)}catch(e){prompt('Скопируй:',txt)}
+};
+try{
+  var s=JSON.parse(localStorage.getItem('swLast'));
+  if(s&&s.d===new Date().toDateString())show(s.cat,s.item),btn.textContent='Крутить ещё';
+}catch(e){}
+});
+})();
+</script>
